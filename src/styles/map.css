@@ -1,16 +1,38 @@
-/* src/styles/map.css */
 .map-container {
-  width: 100%;
-  height: 100vh;
-  background: #0d1b14;
   position: relative;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%;
+  height: 100%;
+  /* Более светлое, "живое" море. 
+     Используем сине-бирюзовый градиент вместо черного */
+  background: radial-gradient(circle at 50% 50%, #5089c2 0%, #14273a 100%);
+  overflow: hidden;
+  /* Уменьшили внутреннюю тень, чтобы море не темнело */
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.3);
+  contain: layout paint;
 }
 
+.map-container svg {
+  display: block;
+  /* Тень под континентами для объема */
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* Ослабленная виньетка */
+.map-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Прозрачность в центре до 60%, затемнение начинается только у самых краев */
+  background: radial-gradient(circle at center, transparent 60%, rgba(5, 10, 15, 0.5) 100%);
+  z-index: 2;
+}
+
+/* Кнопки (без изменений, они хороши) */
 .zoom-controls {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 24px;
+  left: 24px;
   z-index: 10;
   display: flex;
   flex-direction: column;
@@ -18,57 +40,111 @@
 }
 
 .zoom-btn {
-  padding: 8px 12px;
-  font-size: 18px;
-  background: #1e3a2f;
-  color: #fff;
-  border: 1px solid #2e5a4a;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background 0.2s;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .zoom-btn:hover {
-  background: #2e5a4a;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
+.zoom-btn:active {
+  transform: translateY(0);
+}
+
+.zoom-btn.reset-btn {
+  margin-top: 8px;
+  color: #f1c40f;
+}
+
+.zoom-btn.reset-btn:hover {
+  background: rgba(241, 196, 15, 0.15);
+  border-color: rgba(241, 196, 15, 0.4);
+}
+
+/* Страны */
+.country-path {
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Наведение: легкая подсветка */
+.country-path:hover {
+  filter: brightness(1.15) saturate(1.1);
+}
+
+/* КРУТОЕ ВЫДЕЛЕНИЕ */
+.country-selected {
+  /* 1. Тень вокруг страны (объем) */
+  filter: drop-shadow(0 0 10px rgba(241, 196, 15, 0.8)) 
+          drop-shadow(0 0 20px rgba(241, 196, 15, 0.4));
+  /* 2. Пульсация контура */
+  animation: pulse-glow 2s infinite alternate;
+  z-index: 5;
+}
+
+/* Анимация для выделенной страны: плавное свечение */
+@keyframes pulse-glow {
+  0% { 
+    filter: drop-shadow(0 0 6px rgba(241, 196, 15, 0.6)) 
+            drop-shadow(0 0 12px rgba(241, 196, 15, 0.2));
+  }
+  100% { 
+    filter: drop-shadow(0 0 14px rgba(241, 196, 15, 1)) 
+            drop-shadow(0 0 28px rgba(241, 196, 15, 0.6));
+  }
+}
+
+/* Панель информации */
 .info-panel {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  background: rgba(13, 27, 20, 0.95);
-  color: #fff;
-  padding: 16px 24px;
-  border-radius: 8px;
-  border: 1px solid #2e5a4a;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  min-width: 200px;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.85); /* Сделали чуть плотнее, т.к. море стало светлее */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 196, 15, 0.3); /* Добавили золотой оттенок в рамку */
+  border-radius: 100px;
+  padding: 12px 28px;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.info-panel.selected {
-  border-color: #50fa7b;
+.info-panel strong {
+  color: #f1c40f;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.info-panel h3 {
-  margin: 0 0 10px 0;
-  color: #50fa7b;
-}
-
-.info-panel p {
-  margin: 5px 0;
-  font-size: 14px;
-  color: #b0d0c0;
-}
-
-.city-label {
-  font-family: sans-serif;
-  fill: #b0d0c0;
-  pointer-events: none;
-  user-select: none;
-  text-shadow: 0 1px 2px black;
-}
-
-.city-label.selected {
-  fill: #50fa7b;
-  font-weight: bold;
+@keyframes slideUp {
+  from { opacity: 0; transform: translate(-50%, 20px) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
