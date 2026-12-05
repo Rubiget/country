@@ -1,0 +1,74 @@
+/* src/styles/map.css */
+.map-container {
+  width: 100%;
+  height: 100vh;
+  background: #0d1b14;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.zoom-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zoom-btn {
+  padding: 8px 12px;
+  font-size: 18px;
+  background: #1e3a2f;
+  color: #fff;
+  border: 1px solid #2e5a4a;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.zoom-btn:hover {
+  background: #2e5a4a;
+}
+
+.info-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(13, 27, 20, 0.95);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 8px;
+  border: 1px solid #2e5a4a;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  min-width: 200px;
+}
+
+.info-panel.selected {
+  border-color: #50fa7b;
+}
+
+.info-panel h3 {
+  margin: 0 0 10px 0;
+  color: #50fa7b;
+}
+
+.info-panel p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #b0d0c0;
+}
+
+.city-label {
+  font-family: sans-serif;
+  fill: #b0d0c0;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 1px 2px black;
+}
+
+.city-label.selected {
+  fill: #50fa7b;
+  font-weight: bold;
+}
